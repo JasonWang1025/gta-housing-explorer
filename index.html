@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f0f2f5" />
+    <title>GTA Housing Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="titleBlock">
+          <h1>GTA Housing Explorer</h1>
+          <p class="subtitle">
+            Charts default to the five regions with the most listings. Use the listing matcher at the bottom to filter by price, location (regions), and room counts.
+          </p>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="controls">
+          <section class="controlSection">
+            <h2>Controls</h2>
+
+            <button id="resetAllBtn" type="button" class="secondaryButton resetAllBtn">
+              Reset all selections
+            </button>
+            <p class="hint hint--resetNote">
+              Clears chart regions, beeswarm point highlight, top 10% mode, and the listing matcher form at the bottom.
+            </p>
+
+            <div class="sectionDivider"></div>
+
+            <label for="xFeatureSelect" class="controlLabel">
+              Category axis (bedrooms / bathrooms)
+            </label>
+            <select id="xFeatureSelect" class="controlSelect" aria-label="Beeswarm category: bedrooms or bathrooms">
+              <option value="bedrooms" selected>Bedrooms</option>
+              <option value="bathrooms">Bathrooms</option>
+            </select>
+
+            <div class="sectionDivider"></div>
+
+            <div class="controlLabelRow">
+              <div class="controlLabel">Regions (pick 1–5 for box plot)</div>
+              <div class="regionCount" id="regionCount" aria-live="polite"></div>
+            </div>
+            <div id="regionFilters" class="checkboxGrid" role="group" aria-label="Region filters (max five)"></div>
+            <p class="hint hint--compact">
+              Default selection: the five regions with the most listings.
+            </p>
+
+            <div class="sectionDivider"></div>
+
+            <button id="top10Btn" class="primaryButton" type="button">
+              Highlight Top 10% Most Expensive
+            </button>
+
+            <div class="hint" id="statusText" aria-live="polite"></div>
+          </section>
+        </aside>
+
+        <main class="viz">
+          <section class="vizSection">
+            <div class="vizTitleRow">
+              <h2 class="vizTitle">Price Beeswarm</h2>
+              <div class="vizSubtitle">
+                Each column is a bedroom or bathroom count; vertical position is price. Points use a force layout to form readable clouds. Size ≈ price per room.
+              </div>
+            </div>
+            <div id="scatterWrap" class="chartWrap">
+              <svg id="scatterSvg" class="chartSvg" role="img" aria-label="Beeswarm plot of price by bedrooms or bathrooms"></svg>
+              <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <section class="vizSection">
+            <div class="vizTitleRow">
+              <h2 class="vizTitle">Regional Price Distribution</h2>
+              <div class="vizSubtitle">
+                Horizontal box plot: price on the X-axis, full region names on the left. Up to five regions; click a row to remove. Axis spans whiskers so boxes stay readable; extreme outliers appear at the right edge (hover for true price). Whiskers: 1.5×IQR.
+              </div>
+            </div>
+            <div id="barWrap" class="chartWrap">
+              <svg id="barSvg" class="chartSvg" role="img" aria-label="Regional price box plot"></svg>
+            </div>
+          </section>
+
+          <section class="vizSection" id="matcherSection">
+            <div class="vizTitleRow">
+              <h2 class="vizTitle">Listing matcher</h2>
+              <div class="vizSubtitle">
+                Set a CAD price range, optionally restrict to one or more regions (leave all unchecked to search everywhere), and bedroom/bathroom ranges. Then click Search to list matching properties.
+              </div>
+            </div>
+
+            <div class="matcherControls">
+              <div class="matcherFieldGroup">
+                <span class="matcherGroupTitle">Price (CAD)</span>
+                <div class="matcherRow">
+                  <label class="matcherLabel" for="matchPriceMin">Min</label>
+                  <input id="matchPriceMin" class="matcherInput" type="number" inputmode="numeric" step="1000" min="0" aria-label="Minimum price CAD" />
+                  <label class="matcherLabel" for="matchPriceMax">Max</label>
+                  <input id="matchPriceMax" class="matcherInput" type="number" inputmode="numeric" step="1000" min="0" aria-label="Maximum price CAD" />
+                </div>
+              </div>
+
+              <div class="matcherFieldGroup matcherFieldGroup--regions">
+                <span class="matcherGroupTitle">Location (regions)</span>
+                <p class="matcherHint">All unchecked = include every region.</p>
+                <div id="matcherRegions" class="checkboxGrid matcherRegionGrid" role="group" aria-label="Matcher region filters"></div>
+              </div>
+
+              <div class="matcherFieldGroup">
+                <span class="matcherGroupTitle">Bedrooms</span>
+                <div class="matcherRow">
+                  <label class="matcherLabel" for="matchBedMin">Min</label>
+                  <input id="matchBedMin" class="matcherInput matcherInput--narrow" type="number" inputmode="numeric" step="1" min="0" />
+                  <label class="matcherLabel" for="matchBedMax">Max</label>
+                  <input id="matchBedMax" class="matcherInput matcherInput--narrow" type="number" inputmode="numeric" step="1" min="0" />
+                </div>
+              </div>
+
+              <div class="matcherFieldGroup">
+                <span class="matcherGroupTitle">Bathrooms</span>
+                <div class="matcherRow">
+                  <label class="matcherLabel" for="matchBathMin">Min</label>
+                  <input id="matchBathMin" class="matcherInput matcherInput--narrow" type="number" inputmode="numeric" step="1" min="0" />
+                  <label class="matcherLabel" for="matchBathMax">Max</label>
+                  <input id="matchBathMax" class="matcherInput matcherInput--narrow" type="number" inputmode="numeric" step="1" min="0" />
+                </div>
+              </div>
+
+              <button id="matcherBtn" type="button" class="primaryButton matcherSearchBtn">
+                Search listings
+              </button>
+            </div>
+
+            <p id="matcherCount" class="matcherCount" aria-live="polite"></p>
+
+            <div class="matcherTableWrap">
+              <table id="matcherTable" class="matcherTable">
+                <thead>
+                  <tr>
+                    <th scope="col">Region</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Millions</th>
+                    <th scope="col">Beds</th>
+                    <th scope="col">Baths</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

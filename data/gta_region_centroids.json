@@ -1,0 +1,157 @@
+{
+  "Ajax, ON": {
+    "lat": 43.8505287,
+    "lon": -79.0208814,
+    "label": "Ajax, ON"
+  },
+  "Aurora, ON": {
+    "lat": 43.99973,
+    "lon": -79.467545,
+    "label": "Aurora, ON"
+  },
+  "Brampton, ON": {
+    "lat": 43.685832,
+    "lon": -79.7599366,
+    "label": "Brampton, ON"
+  },
+  "Brantford, ON": {
+    "lat": 43.1408157,
+    "lon": -80.2631733,
+    "label": "Brantford, ON"
+  },
+  "Brock, ON": {
+    "lat": 44.347685,
+    "lon": -79.1001649,
+    "label": "Brock, ON"
+  },
+  "Burlington, ON": {
+    "lat": 43.3248924,
+    "lon": -79.7966835,
+    "label": "Burlington, ON"
+  },
+  "Caledon, ON": {
+    "lat": 43.8320699,
+    "lon": -79.9066871,
+    "label": "Caledon, ON"
+  },
+  "Cambridge, ON": {
+    "lat": 43.3600536,
+    "lon": -80.3123023,
+    "label": "Cambridge, ON"
+  },
+  "Clarington, ON": {
+    "lat": 43.9686695,
+    "lon": -78.6513545,
+    "label": "Clarington, ON"
+  },
+  "East Gwillimbury, ON": {
+    "lat": 44.0957511,
+    "lon": -79.4897803,
+    "label": "East Gwillimbury, ON"
+  },
+  "Georgina, ON": {
+    "lat": 44.2280235,
+    "lon": -79.4644446,
+    "label": "Georgina, ON"
+  },
+  "Guelph, ON": {
+    "lat": 43.5460516,
+    "lon": -80.2493276,
+    "label": "Guelph, ON"
+  },
+  "Halton Hills, ON": {
+    "lat": 43.64701,
+    "lon": -80.017604,
+    "label": "Halton Hills, ON"
+  },
+  "Hamilton, ON": {
+    "lat": 43.2560802,
+    "lon": -79.8728583,
+    "label": "Hamilton, ON"
+  },
+  "King, ON": {
+    "lat": 44.0034771,
+    "lon": -79.6047708,
+    "label": "King, ON"
+  },
+  "Kitchener, ON": {
+    "lat": 43.451291,
+    "lon": -80.4927815,
+    "label": "Kitchener, ON"
+  },
+  "Markham, ON": {
+    "lat": 43.8563707,
+    "lon": -79.3376825,
+    "label": "Markham, ON"
+  },
+  "Milton, ON": {
+    "lat": 43.513671,
+    "lon": -79.882817,
+    "label": "Milton, ON"
+  },
+  "Mississauga, ON": {
+    "lat": 43.5884727,
+    "lon": -79.643658,
+    "label": "Mississauga, ON"
+  },
+  "Newmarket, ON": {
+    "lat": 44.056258,
+    "lon": -79.461708,
+    "label": "Newmarket, ON"
+  },
+  "Oakville, ON": {
+    "lat": 43.447436,
+    "lon": -79.666672,
+    "label": "Oakville, ON"
+  },
+  "Old Toronto, Toronto, ON": {
+    "lat": 43.672763,
+    "lon": -79.3801339,
+    "label": "Old Toronto, Toronto, ON"
+  },
+  "Oshawa, ON": {
+    "lat": 43.8975558,
+    "lon": -78.8635324,
+    "label": "Oshawa, ON"
+  },
+  "Pickering, ON": {
+    "lat": 43.835765,
+    "lon": -79.090576,
+    "label": "Pickering, ON"
+  },
+  "Richmond Hill, ON": {
+    "lat": 43.8801166,
+    "lon": -79.4392925,
+    "label": "Richmond Hill, ON"
+  },
+  "Scarborough, Toronto, ON": {
+    "lat": 43.7729744,
+    "lon": -79.2576479,
+    "label": "Scarborough, Toronto, ON"
+  },
+  "Scugog, ON": {
+    "lat": 44.1150554,
+    "lon": -78.9059888,
+    "label": "Scugog, ON"
+  },
+  "Uxbridge, ON": {
+    "lat": 44.1088502,
+    "lon": -79.1226768,
+    "label": "Uxbridge, ON"
+  },
+  "Vaughan, ON": {
+    "lat": 43.7941544,
+    "lon": -79.5268023,
+    "label": "Vaughan, ON"
+  },
+  "Whitby, ON": {
+    "lat": 43.87982,
+    "lon": -78.9421751,
+    "label": "Whitby, ON"
+  },
+  "Whitchurch-Stouffville, ON": {
+    "lat": 43.9717581,
+    "lon": -79.2454446,
+    "label": "Whitchurch-Stouffville, ON"
+  }
+}

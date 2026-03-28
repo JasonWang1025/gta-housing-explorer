@@ -1,0 +1,380 @@
+:root{
+  --bg: #f0f2f5;
+  --panel: #ffffff;
+  --panel2: #f8f9fb;
+  --text: rgba(15, 23, 42, 0.92);
+  --muted: rgba(15, 23, 42, 0.55);
+  --grid: rgba(15, 23, 42, 0.08);
+  --primary: #2563eb;
+  --accent: #ea580c;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background: radial-gradient(1000px 480px at 12% -10%, rgba(37, 99, 235, 0.08), transparent 55%), var(--bg);
+  color: var(--text);
+}
+
+.page{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 14px 36px;
+}
+
+.topbar{
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), transparent);
+  padding: 12px 12px 18px;
+}
+.titleBlock h1{
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+.subtitle{
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: 13px;
+}
+
+.layout{
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+aside.controls{
+  background: linear-gradient(180deg, #ffffff, var(--panel2));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.controlSection h2, .vizTitleRow .vizTitle{
+  font-size: 14px;
+  margin: 0 0 12px;
+  letter-spacing: 0.2px;
+}
+
+.controlLabel{
+  display: inline-block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.controlLabelRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 8px;
+  gap: 10px;
+}
+
+.regionCount{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.controlSelect{
+  width: 100%;
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  outline: none;
+}
+
+.sectionDivider{
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.checkboxGrid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.checkboxItem{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.03);
+}
+.checkboxItem label{
+  font-size: 12px;
+  color: var(--text);
+}
+.checkboxItem input{
+  accent-color: var(--primary);
+}
+
+.primaryButton{
+  width: 100%;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.primaryButton:hover{
+  background: rgba(37, 99, 235, 0.18);
+}
+
+.secondaryButton{
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.secondaryButton:hover{
+  background: var(--panel2);
+}
+
+.hidden{
+  display: none !important;
+}
+
+.hint{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+main.viz{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.vizSection{
+  background: linear-gradient(180deg, #ffffff, var(--panel2));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.vizTitleRow{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.vizSubtitle{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chartWrap{
+  position: relative;
+}
+
+/* Let the regional bar chart scroll horizontally when there are many regions. */
+#barWrap{
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chartSvg{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tooltip{
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--text);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+  transform: translate(10px, 10px);
+  max-width: 320px;
+}
+
+.tooltip strong{
+  font-size: 13px;
+}
+
+svg text{
+  fill: rgba(15, 23, 42, 0.82);
+}
+
+svg .axis path, svg .axis line{
+  stroke: rgba(15, 23, 42, 0.28);
+}
+svg .grid line{
+  stroke: rgba(15, 23, 42, 0.08);
+}
+
+.hint--compact{
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.resetAllBtn{
+  margin-top: 4px;
+  width: 100%;
+}
+
+.hint--resetNote{
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.matcherControls{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px 20px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.matcherFieldGroup--regions{
+  grid-column: 1 / -1;
+}
+
+.matcherGroupTitle{
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+
+.matcherHint{
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.matcherRow{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.matcherLabel{
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.matcherInput{
+  flex: 1;
+  min-width: 100px;
+  max-width: 160px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.matcherInput--narrow{
+  max-width: 72px;
+  min-width: 56px;
+}
+
+.matcherRegionGrid{
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px 2px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.matcherSearchBtn{
+  align-self: end;
+  margin-top: 4px;
+  width: auto;
+  max-width: 220px;
+}
+
+.matcherCount{
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.matcherTableWrap{
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.matcherTable{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.matcherTable th,
+.matcherTable td{
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.matcherTable th{
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f1f3f7;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.matcherTable tbody tr:hover{
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.matcherAddr{
+  max-width: 280px;
+  word-break: break-word;
+}
+
+@media (max-width: 980px){
+  .layout{ grid-template-columns: 1fr; }
+  .page{ padding-bottom: 18px; }
+}
+
